@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Slot Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+        .slot {
+            font-size: 60px;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 30px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎰 SLOT DEMO</h1>
+<p>Koin: <span id="coin">100</span></p>
+
+<div class="slot">
+    <span id="r1">🍒</span>
+    <span id="r2">🍋</span>
+    <span id="r3">🍊</span>
+</div>
+
+<button onclick="spin()">SPIN</button>
+
+<p id="result"></p>
+
+<script>
+    let coin = 100;
+    const symbols = ["🍒", "🍋", "🍊", "⭐", "💎"];
+
+    function spin() {
+        if (coin <= 0) {
+            document.getElementById("result").innerText = "Koin habis!";
+            return;
+        }
+
+        coin -= 10;
+
+        let r1 = symbols[Math.floor(Math.random() * symbols.length)];
+        let r2 = symbols[Math.floor(Math.random() * symbols.length)];
+        let r3 = symbols[Math.floor(Math.random() * symbols.length)];
+
+        document.getElementById("r1").innerText = r1;
+        document.getElementById("r2").innerText = r2;
+        document.getElementById("r3").innerText = r3;
+
+        if (r1 === r2 && r2 === r3) {
+            coin += 50;
+            document.getElementById("result").innerText = "🎉 MENANG!";
+        } else {
+            document.getElementById("result").innerText = "❌ KALAH";
+        }
+
+        document.getElementById("coin").innerText = coin;
+    }
+</script>
+
+</body>
+</html>
